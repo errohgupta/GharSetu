@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Prevent double-tap zoom on interactive elements */
+  * {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS auto-zoom on input focus (requires font-size >= 16px) */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  body {
+    background-color: #faf7f2;
+    @apply text-navy-950 antialiased;
+  }
+  html.dark body {
+    background-color: #0d0a06;
+    @apply text-slate-100;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent-200/70 text-accent-900;
+  }
+  html.dark ::selection {
+    @apply bg-accent-600/40 text-white;
+  }
+
+  /* Accessible focus ring */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-500;
+  }
+
+  /* Reduce motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shimmer skeleton effect */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(0 0 0 / 0.04) 40%,
+      rgb(0 0 0 / 0.04) 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+  html.dark .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.05) 40%,
+      rgb(255 255 255 / 0.05) 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50;
+  }
+  html.dark .glass {
+    @apply bg-navy-950/80 border-navy-800/60;
+  }
+
+  /* Reusable card styles */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/70 shadow-card;
+    @apply dark:bg-[#1a1712] dark:border-[#2d2820];
+  }
+  .card-interactive {
+    @apply card transition-all duration-300 ease-expo-out;
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar — thin and subtle */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/60 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400/80;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-navy-700/60;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-navy-600/80;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Story ring gradient animation */
+@keyframes story-ring-spin {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+.story-ring-spin {
+  animation: story-ring-spin 4s linear infinite;
+}
+
+/* Dark mode color scheme hint */
+html.dark {
+  color-scheme: dark;
+}

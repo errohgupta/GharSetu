@@ -1,0 +1,27 @@
+{
+  "name": "GharSetu - Buy & Sell Near You",
+  "short_name": "GharSetu",
+  "description": "India's trusted marketplace for buying and selling locally",
+  "start_url": "/gharsetu",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/gharsetu/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/gharsetu/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["shopping", "business"],
+  "lang": "en",
+  "dir": "ltr"
+}
